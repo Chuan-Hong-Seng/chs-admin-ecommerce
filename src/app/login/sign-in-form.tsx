@@ -1,20 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { Check, Eye, EyeOff, Info, Lock, Mail, ShieldCheck } from "lucide-react";
+import { Check, Eye, EyeOff, Lock, Mail, ShieldCheck } from "lucide-react";
 
 const field =
   "flex h-12 items-center gap-2.5 rounded-xl border border-line bg-white px-3.5 focus-within:border-forest focus-within:ring-2 focus-within:ring-forest/15";
 
 export function SignInForm({ storeUrl }: { storeUrl: string }) {
   const [showPassword, setShowPassword] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
+  const router = useRouter();
 
-  // The staff auth API is still being built, so the form validates and stops here.
+  // Staff auth API is still being built: after the browser's field checks pass,
+  // go straight to the (dummy) dashboard. Replace with a real sign-in call.
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setNotice("Staff sign-in isn't connected yet. The admin API is still in development.");
+    router.push("/dashboard");
   };
 
   return (
@@ -90,12 +92,6 @@ export function SignInForm({ storeUrl }: { storeUrl: string }) {
         Sign in
       </button>
 
-      {notice && (
-        <p role="status" className="flex gap-2.5 rounded-xl border border-honey/60 bg-honey/15 px-4 py-3 text-[13px] leading-normal text-ink">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />
-          {notice}
-        </p>
-      )}
 
       <div className="flex gap-2.5 rounded-xl bg-surface px-4 py-3.5 text-[13px] leading-normal text-ink-soft">
         <ShieldCheck className="mt-px h-4 w-4 shrink-0 text-forest" strokeWidth={2} aria-hidden />

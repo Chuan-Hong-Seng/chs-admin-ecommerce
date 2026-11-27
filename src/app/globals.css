@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Admin console tokens from the "Online store admin (B2C)" design. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-yati), var(--font-noto-sc), system-ui, sans-serif;
+
+  --color-ink: #1e2420;
+  --color-ink-soft: #5f6b64;
+  --color-muted: #7d8a83;
+  --color-line: #e6eae6;
+  --color-surface: #f5f6f3;
+  --color-forest: #1f5c46;
+  --color-forest-deep: #133b2d;
+  --color-mint: #b9d3c8;
+  --color-sage: #8fb3a4;
+  --color-honey: #e9cf85;
+  --color-gold: #7a6440;
+  --color-danger: #b42318;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility press {
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease;
+  &:active {
+    transform: scale(0.97);
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
